@@ -9,7 +9,6 @@
 
 **A comprehensive GUI application for comparing and benchmarking multiple YOLO model versions with real-time hardware monitoring and mAP estimation.**
 
-[Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Metrics](#-metrics-explained) • [Screenshots](#-screenshots)
 
 </div>
 
@@ -63,23 +62,7 @@ This tool provides a **sequential benchmark system** for comparing different YOL
 - Windows 10/11 or Linux
 ```
 
-### Step 1: Clone Repository
-```bash
-git clone https://github.com/yourusername/yolo-benchmark-tool.git
-cd yolo-benchmark-tool
-```
-
-### Step 2: Install Dependencies
-```bash
-# Create virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install required packages
-pip install -r requirements.txt
-```
-
-**requirements.txt:**
+### Requirements
 ```txt
 ultralytics>=8.0.0
 PyQt5>=5.15.0
@@ -93,19 +76,19 @@ torch>=2.0.0
 torchvision>=0.15.0
 ```
 
-### Step 3: Prepare YOLO Models
+### Prepare YOLO Models
 Place your YOLO model files (`.pt`) in the project directory:
 ```
-yolo-benchmark-tool/
+(Your Project Directory)/
 ├── best.pt           # YOLOv12n (or your custom model)
 ├── ballyolov11n.pt   # YOLOv11n
 ├── ballyolov9.pt     # YOLOv9n
 ├── ballyolov8.pt     # YOLOv8n
-└── main.py
+└── guifix.py
 ```
 
-### Step 4: Configure Models
-Edit `main.py` to match your model paths:
+### Configure Models
+Edit `guifix.py` to match your model paths:
 ```python
 self.models_config = {
     "YOLOv12n": "best.pt",
@@ -121,7 +104,7 @@ self.models_config = {
 
 ### Running the Application
 ```bash
-python main.py
+python guifix.py
 ```
 
 ### Quick Start Guide
@@ -195,71 +178,8 @@ Where:
 
 > ⚠️ **Note**: This is a **pseudo-mAP estimation** based on confidence scores, not true mAP (which requires ground truth labels).
 
----
-
-## 🖼️ Screenshots
-
-### Detection View
-```
-┌─────────────────────────────────────────────────────────────┐
-│ [Model Selector: YOLOv11n ▼]                                │
-│ FPS: 45.2 | Inference: 22.1 ms | Model: YOLOv11n            │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│              [VIDEO DISPLAY AREA]                            │
-│          (Real-time Object Detection)                        │
-│                                                              │
-├─────────────────────────────────────────────────────────────┤
-│  [📷 Image] [🎞 Video] [📹 Webcam] [🛑 Stop]                 │
-│  [⚡ Benchmark All Models]                                   │
-│  Status: Ready                                               │
-└─────────────────────────────────────────────────────────────┘
-
-┌─────────── Hardware Monitor ───────────┐
-│ CPU Usage (%) ───────────────────       │
-│ RAM Usage (%) ───────────────────       │
-│ GPU Usage (%) ───────────────────       │
-│ VRAM Usage (%) ──────────────────       │
-└─────────────────────────────────────────┘
-```
-
-### Comparison View
-```
-┌─────────────────────────────────────────────────────────────┐
-│ 📊 Model Comparison Results          [⬅ Back to Detection]  │
-├─────────────────────────────────────────────────────────────┤
-│ ┌─────────────────────────────────────────────────────────┐ │
-│ │ Model  │ FPS  │ Inf(ms) │ GPU │ VRAM │ mAP │ Conf │ ✓  │ │
-│ ├────────┼──────┼─────────┼─────┼──────┼─────┼──────┼────┤ │
-│ │YOLOv12n│ 48.5 │  20.6   │ 68% │ 42%  │72.3%│ 0.81 │ ✓  │ │
-│ │YOLOv11n│ 45.2 │  22.1   │ 65% │ 45%  │68.5%│ 0.78 │ ✓  │ │
-│ │YOLOv9n │ 42.1 │  23.8   │ 70% │ 48%  │65.2%│ 0.75 │ ✓  │ │
-│ │YOLOv8n │ 40.3 │  24.8   │ 72% │ 50%  │62.1%│ 0.72 │ ✓  │ │
-│ └─────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
-│ [GPU Usage Timeline]      [mAP Comparison Bar Chart]        │
-│ [Average Confidence Chart]                                  │
-│ [💾 Export Comparison Data (CSV)]                           │
-└─────────────────────────────────────────────────────────────┘
-```
 
 ---
-
-## 🏗️ Code Structure
-
-```
-yolo-benchmark-tool/
-├── main.py                 # Main application
-├── requirements.txt        # Python dependencies
-├── README.md              # This file
-├── models/
-│   ├── best.pt            # YOLOv12n model
-│   ├── ballyolov11n.pt    # YOLOv11n model
-│   ├── ballyolov9.pt      # YOLOv9n model
-│   └── ballyolov8.pt      # YOLOv8n model
-└── exports/
-    └── yolo_benchmark_YYYYMMDD_HHMMSS.csv
-```
 
 ### Key Classes
 
@@ -383,28 +303,13 @@ YOLOv8n,40.32,24.81,72.3,50.1,62.15,0.721,0.572,0.798,1123,867
 | RTX 4090 | 12.2 | ~78 FPS | ✅ |
 | GTX 1660 Ti | 11.0 | ~35 FPS | ✅ |
 
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open Pull Request
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## 👨‍💻 Author
 
-**Fahreizain Ainur - Kelompok 2**
+**Fahreizain Ainur Ridho** \
+**Electrical Engineering at Yogyakarta State University**
 
 ---
 
@@ -420,9 +325,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📧 Support
 
 For issues, questions, or suggestions:
-- 🐛 [Open an Issue](https://github.com/yourusername/yolo-benchmark-tool/issues)
-- 📧 Email: your.email@example.com
-- 💬 Discussion: [GitHub Discussions](https://github.com/yourusername/yolo-benchmark-tool/discussions)
+- 🐛 [Open an Issue](https://github.com/fahreizainainur/YOLO-Triplet-Benchmark/issues)
+- 📧 Email: fahreizainainur@gmail.com
+- 💬 Discussion: [GitHub Discussions](https://github.com/fahreizainainur/YOLO-Triplet-Benchmark/discussions)
 
 ---
 
@@ -430,6 +335,6 @@ For issues, questions, or suggestions:
 
 **⭐ If this project helped you, please give it a star! ⭐**
 
-Made with ❤️ for the Computer Vision community
+Made with ❤️ for the Computer Vision & Deep Learning Community
 
 </div>
